@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+*.local
+
+# Supabase local files
+supabase/.temp/
+supabase/.branches/
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
