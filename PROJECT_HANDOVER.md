@@ -8,3 +8,9 @@ Validation: dependency installation unavailable in offline environment (ENOTCACH
 
 # WEB 1.2 — Working
 Baseline WEB 1.1 user confirmed done. See DOWNLOAD_RELEASE.md. Installer patch is separate; no desktop application code changed. No actual release URL, Windows build or npm production build verified. Next: test installer and download before account system.
+
+# WEB 1.3 — Working
+Apply changed files to current checkout (already has @supabase/supabase-js and lockfile). Keep .env.local private. Run migration once in SQL Editor after checking GitHub integration has not already applied it. Set Authentication URL Configuration Site URL to http://localhost:5173 for development and allow exact redirects http://localhost:5173/account and http://localhost:5173/reset-password. Enable email confirmation. Test email delivery (default SMTP may restrict recipients); configure production SMTP and production redirect URLs before launch. Run npm run build and npm run dev. Test two accounts for profile isolation, logout, reload, reset, and public downloads. Profiles created on first save; no purchases yet. No live DB changes or runtime verification performed.
+
+## WEB 1.3.1 — Account UI
+Password visibility SVG, styled sign-out, profile panels and shared display name in navigation. Authentication and database unchanged. User reported password reset restored login. Build and browser validation pending.

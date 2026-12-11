@@ -1,3 +1,7 @@
+# WEB 1.3 — Account System (working)
+- Supabase email authentication, session, password recovery, account profile and own-row RLS migration.
+- Existing download and product pages retained. No payment or license changes.
+
 # WEB 1.1 — Homepage & Product UI
 - Responsive viewport layout, compact footer, product card refinement, page titles and basic social metadata. Existing artwork and download behavior retained.
 - No payment, domain or desktop changes.
@@ -10,3 +14,6 @@
 
 ## WEB 1.2 — Download configuration
 Validated HTTPS installer URL and documented binary release workflow. Existing UI unchanged. No public release configured.
+
+## WEB 1.3.1 — Account UI
+Password visibility SVG, styled sign-out, profile panels and shared display name in navigation. Authentication and database unchanged. User reported password reset restored login. Build and browser validation pending.

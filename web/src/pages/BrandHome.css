@@ -1,0 +1,130 @@
+.brand-home {
+  --brand-ink: #29283c;
+  --brand-background: #f7f6fc;
+  --brand-accent: #aaa5cf;
+  --brand-lavender: #dcd6f3;
+  --brand-mist: #d4e6fa;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  align-self: stretch;
+  min-height: 360px;
+  padding: 48px 16px;
+  text-align: center;
+  overflow: hidden;
+  background: var(--brand-background);
+}
+
+main:has(> .brand-home) {
+  background: #f7f6fc;
+  padding: 0;
+}
+
+#root:has(.brand-home) {
+  background: #f7f6fc;
+}
+
+.brand-home-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 42% 43%,
+      #dcd6f399,
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 58% 58%,
+      #d4e6facc,
+      transparent 35%
+    );
+
+  animation: brand-glow 12s ease-in-out infinite;
+}
+
+.brand-home-content {
+  position: relative;
+  animation: brand-enter 0.8s ease-out both;
+}
+
+.brand-home h1 {
+  margin: 0 0 36px;
+  color: var(--brand-ink);
+  font-size: clamp(48px, 9vw, 124px);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.075em;
+}
+
+.brand-home h1 span {
+  color: var(--brand-accent);
+}
+
+.brand-home .brand-slogan-cn {
+  margin: 0 0 16px;
+  color: #514e64;
+  font-family:
+    "Noto Sans SC",
+    "Microsoft YaHei",
+    sans-serif;
+  font-size: clamp(20px, 2.8vw, 34px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+}
+
+.brand-home .brand-slogan-en {
+  margin: 0;
+  color: #858197;
+  font-size: clamp(15px, 2vw, 24px);
+  font-weight: 400;
+  letter-spacing: 0.045em;
+}
+
+@keyframes brand-glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes brand-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  .brand-home {
+    min-height: 300px;
+  }
+
+  .brand-home h1 {
+    margin-bottom: 26px;
+    font-size: clamp(40px, 12vw, 76px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-home-glow,
+  .brand-home-content {
+    animation: none;
+  }
+}
