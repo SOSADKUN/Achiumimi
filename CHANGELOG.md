@@ -1,3 +1,8 @@
+# Unreleased — Cloudflare Workers Static Assets
+- Removed the legacy Pages rewrite so Workers handles React Router navigation.
+- Documented GitHub builds, public Vite variables and Supabase redirect URLs. Excluded Wrangler state and local development credentials from Git.
+- Verified the production build, Wrangler dry run and local navigation responses for all eight routes.
+
 # WEB 1.3 — Account System (working)
 - Supabase email authentication, session, password recovery, account profile and own-row RLS migration.
 - Existing download and product pages retained. No payment or license changes.
