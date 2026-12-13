@@ -1,3 +1,7 @@
+# Production target
+
+Use https://www.achiumimi.workers.dev. The Worker name is `www` and the account subdomain is `achiumimi`. See [deployment instructions](DEPLOYMENT.md) for the GitHub connection, Vite build variables and redirect checks. The repository change leaves the remote Worker and Supabase settings untouched.
+
 # WEB 1.1 — Working
 Baseline: WEB 1.0 (user confirmed local startup). Updated CSS, route titles and basic Open Graph text. Social preview image and canonical URL deferred until public domain exists. No new dependencies. Run npm run dev and npm run build from web. Verify footer at desktop sizes, mobile scrolling, navigation and WhatsApp. Build/browser testing pending in this environment. Next: WEB 1.2 installer and download.
 

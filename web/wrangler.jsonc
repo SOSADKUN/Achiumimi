@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "achiumimi",
+  "name": "www",
+  "workers_dev": true,
   "compatibility_date": "2026-06-01",
   "assets": {
     "directory": "./dist",

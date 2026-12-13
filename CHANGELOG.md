@@ -1,4 +1,5 @@
 # Unreleased — Cloudflare Workers Static Assets
+- Changed the configured Worker name from `achiumimi` to `www` and enabled `workers_dev` for https://www.achiumimi.workers.dev. Updated GitHub build and handover instructions.
 - Removed the legacy Pages rewrite so Workers handles React Router navigation.
 - Documented GitHub builds, public Vite variables and Supabase redirect URLs. Excluded Wrangler state and local development credentials from Git.
 - Verified the production build, Wrangler dry run and local navigation responses for all eight routes.
