@@ -1,4 +1,4 @@
-import {StrictMode} from 'react';
+﻿import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import {BrowserRouter,Routes,Route,Link} from 'react-router-dom';
 import Layout from './components/Layout';
@@ -8,6 +8,8 @@ import TinyMate from './pages/TinyMate';
 import './styles.css';
 import './auth.css';
 import {AuthProvider} from './contexts/AuthContext';
+import {LanguageProvider,useLanguage} from './contexts/LanguageContext';
 import Auth from './pages/Auth';
 import Account from './pages/Account';
-createRoot(document.getElementById('root')!).render(<StrictMode><BrowserRouter><AuthProvider><Routes><Route element={<Layout/>}><Route index element={<Home/>}/><Route path="products" element={<Products/>}/><Route path="tinymate" element={<TinyMate/>}/><Route path="login" element={<Auth key="login" mode="login"/>}/><Route path="register" element={<Auth key="register" mode="register"/>}/><Route path="forgot-password" element={<Auth key="forgot" mode="forgot"/>}/><Route path="reset-password" element={<Auth key="reset" mode="reset"/>}/><Route path="account" element={<Account/>}/><Route path="*" element={<section><h2>Page not found</h2><Link to="/">Back to home</Link></section>}/></Route></Routes></AuthProvider></BrowserRouter></StrictMode>);
+function NotFound(){const {t}=useLanguage();return <section><h2>{t('notFound')}</h2><Link to="/">{t('goHome')}</Link></section>}
+createRoot(document.getElementById('root')!).render(<StrictMode><BrowserRouter><LanguageProvider><AuthProvider><Routes><Route element={<Layout/>}><Route index element={<Home/>}/><Route path="products" element={<Products/>}/><Route path="tinymate" element={<TinyMate/>}/><Route path="login" element={<Auth key="login" mode="login"/>}/><Route path="register" element={<Auth key="register" mode="register"/>}/><Route path="forgot-password" element={<Auth key="forgot" mode="forgot"/>}/><Route path="reset-password" element={<Auth key="reset" mode="reset"/>}/><Route path="account" element={<Account/>}/><Route path="*" element={<NotFound/>}/></Route></Routes></AuthProvider></LanguageProvider></BrowserRouter></StrictMode>);

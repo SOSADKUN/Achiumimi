@@ -22,3 +22,5 @@ supabase/.branches/
 # System files
 .DS_Store
 Thumbs.db
+
+.qa-gradient/
