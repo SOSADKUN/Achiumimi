@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom';
 import { products } from '../products';
 import { useLanguage } from '../contexts/LanguageContext';
-import ServqooMark from '../components/ServqooMark';
+import WalletMark from '../components/WalletMark';
 import logo from '../assets/AchiumimiLogo.png';
 import './BrandHome.css';
 
@@ -93,24 +93,13 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="story-scene serv-scene" data-scene aria-labelledby="serv-title">
+      <section className="story-scene serv-scene" data-scene aria-labelledby="wallet-title">
         <div className="story-sticky">
-          <div className="serv-art" aria-hidden="true">
-            <div className="serv-sheet serv-sheet-back" />
-            <div className="serv-sheet serv-sheet-front">
-              <div className="serv-sheet-top"><ServqooMark /><span>SERVQOO</span><i /><i /><i /></div>
-              <div className="serv-sheet-content">
-                <div className="serv-illustration"><span /><span /><span /></div>
-                <div className="serv-type">Bloom<span>café</span></div>
-                <div className="serv-sheet-line" /><div className="serv-sheet-line short" />
-              </div>
-            </div>
-            <ServqooMark className="serv-floating-mark" />
-          </div>
+          <div className="serv-art" aria-hidden="true"><WalletMark /></div>
           <div className="story-copy">
-            <h2 id="serv-title">SERVQOO<span>.</span></h2>
-            <p>{t('servText')}</p>
-            <a className="text-link" href="https://servqoo.vercel.app/" target="_blank" rel="noopener noreferrer">{t('servAction')}</a>
+            <h2 id="wallet-title">TinyWallet<span>.</span></h2>
+            <p>{t('walletText')}</p>
+            <Link className="text-link" to="/TinyWallet">{t('walletAction')}</Link>
           </div>
         </div>
       </section>

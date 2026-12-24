@@ -1,0 +1,89 @@
+# TinyWallet development progress
+
+Updated: 2026-12-24
+
+## Phases
+
+- [x] 1. Inspect available project source, design, authentication, checked-in schema and deployment configuration.
+- [ ] 2. Website integration and authenticated application shell (partial: route and product links implemented; browser smoke tests passed, full verification pending).
+- [ ] 3. Encryption, key management, RLS and synchronisation (initial vault flow; recovery, rotation and isolation verification pending).
+- [ ] 4. Accounts, transactions, reconciliation and calculations (core flows connected; reconciliation and domain validation remain incomplete).
+- [ ] 5. Local statement import (mapped CSV and local PDF text extraction connected; institution parsers, XLSX import and OCR pending).
+- [ ] 6. Duplicates, transfers, categorisation and refunds (candidate matching and basic transaction handling implemented; review workflows incomplete).
+- [ ] 7. Budget, savings and commitments.
+- [ ] 8. Reports and exports.
+- [ ] 9. Settings, translations and responsive UI.
+- [ ] 10. Full functional, security and regression verification.
+
+## Inspection and decisions
+
+- The application is React 19, Vite, React Router and existing Supabase Auth. It uses a shared header, English/Chinese/Malay language context and lavender styling. The existing Cloudflare static asset configuration provides SPA fallback. TinyMate uses the existing product configuration and installer URL.
+- The repository contains one migration for `profiles`, with owner-only RLS. The actual deployed schema and policies cannot be inferred from this file; inspect the target project before applying any migration. No production database changes or deployments have been made.
+- Keep original statement files local; institution parsers need sanitised samples and validation. A generic parser must fail visibly on ambiguous data and must not silently discard rows.
+- Use integer sen and separate current balance snapshots from reporting transactions. Date-only transactions on a snapshot date are ambiguous and must be reviewed, not silently applied.
+- Encryption and synchronisation are not complete. Key recovery, credential loss, rotation, concurrent writes and two-user RLS testing remain essential before handling real financial data.
+- Started a single encrypted vault per authenticated user. The browser uses Web Crypto AES-GCM with a random salt and nonce and PBKDF2-SHA-256; the server stores ciphertext, an owner ID, revision and update time. A separate vault passphrase is independent of Supabase password resets. Loss of that passphrase prevents decryption; a complete recovery/backup and key-rotation flow is still required before release. Conditional revision updates detect concurrent writes. This is an initial implementation, not an independent security review.
+- Second-round requirements supersede the original authentication and refund requirements. Local mode is the default, cloud mode requires an explicit selection, and refunds are income in their receipt period. Existing account UI remains partial; the newly requested complete local/cloud migration and review workflows are not yet implemented.
+
+## Completed features
+
+- Initial project inspection and implementation checklist.
+- Standalone calculation functions for integer sen, dated snapshots, reporting totals and basic planning. Same-day snapshot/transaction ordering is explicitly returned for review.
+- Local mapped CSV parsing with malformed-input and row-level errors; candidate-only duplicate and transfer matching; spreadsheet-safe CSV cell escaping. Generic and draft Public Bank parsers are connected to a partial import workflow.
+- Draft encrypted envelope and optimistic synchronisation modules, an unapplied owner-scoped RLS migration, and an initial passphrase setup/unlock flow. Concurrent updates use conditional revisions; this needs live integration testing.
+- Products and home product links now point to the lazy-loaded `/TinyWallet` route. An initial authenticated overview and account creation/manual dated balance flow are present, with English/Chinese text and responsive CSS. These are partial and not yet verified in a browser or against Supabase.
+- Added encrypted local IndexedDB storage with transaction-level revision checks and local mode selection. The local path does not invoke cloud persistence; switching modes does not migrate or merge records. Local storage and account switching require browser testing.
+- Added encrypted backup download and explicit replacement restore with format, passphrase and data validation. The backup/restore UI requires browser testing and is not a merge workflow. Changing authentication identity remounts the unlocked view.
+- Report totals count refunds as income in the receipt period. Snapshot calculation can compare explicit times and flags missing or equal times for review; time must refer to the same financial event as the snapshot boundary.
+- Added conservative per-account coverage-gap calculation, occurrence-limited duplicate matching, and a draft Public Bank CSV parser based on supplied column descriptions. The Public Bank parser is connected to preview but remains unverified against a real sample. Coverage intervals and explicit overlap matching are connected to import preview; richer per-day coverage and reconciliation remain incomplete.
+- Current round: connected an initial manual transaction flow, linked two-leg transfers, a basic planning form, actual-data report totals and a CSV import preview to encrypted vault persistence. Imports require explicit account selection and duplicate review; identical files default to excluded, and undo conservatively blocks later imports or changed records. Unresolved same-day boundaries suppress calculated balances. This is partial implementation: coverage intervals, automatic matching, comprehensive reconciliation, individual bills, savings goals and advanced reporting remain unfinished.
+- Added Playwright as a development dependency and started a local Vite server for synthetic browser tests. Browser test results and outstanding failures must be recorded after execution; no statement files or real financial data are needed.
+- Added account rename/archive (archived balances remain included), bulk dated balance snapshots, and a review view for ambiguous same-day boundaries. Transaction edit/delete and encrypted-backup UI are implemented but require the continuing browser regression pass. Detailed reconciliation, safe import provenance, bill and savings management, and other review types remain incomplete.
+- Added account balance history, persisted encrypted privacy preference, locally generated CSV export, an initial one-time bill and savings-goal workflow, and optional encrypted copy to an empty local or cloud destination. Existing destination data is never overwritten by copying. Full cloud synchronisation and merging are not implemented or live-tested.
+- Added lazy-loaded PDF.js (Apache-2.0) for local PDF text extraction, including a memory-only optional password. No PDF statement parser is verified: extracted text is explicitly shown as unimported, and OCR and TNG support remain pending. Original files are not deliberately sent to an external service.
+
+## Pending features and remaining tasks
+
+- Complete transaction management, import workflow, budgets, savings, bills, reports, settings and onboarding. Extend the initial account flow with edit/archive/history/reconciliation and integrate all calculations. Verify backup/restore, and finish recovery, key rotation, deletion and synchronisation error handling.
+- Verify TNG and bank-specific parsers using the samples to be supplied. Verified statement PDF parsing, XLSX import and OCR remain pending; PDF text extraction and XLSX export are implemented.
+- Test against two separate Supabase users, and verify desktop/mobile interactions and existing site flows in a configured environment.
+- Prepare deployment and recovery documentation and a changed-files archive once implementation is complete.
+
+## Files
+
+- Created: `TINYWALLET_PROGRESS.md`, `web/src/tinywallet/finance.ts`, `web/src/tinywallet/model.ts`, `web/src/tinywallet/TransactionWorkspace.tsx`, `web/src/tinywallet/ImportWorkspace.tsx`, `web/src/tinywallet/QuickBalances.tsx`, `web/src/tinywallet/ReviewWorkspace.tsx`, `web/src/tinywallet/AccountHistory.tsx`, `web/src/tinywallet/Commitments.tsx`, `web/src/tinywallet/matching.ts`, `web/src/tinywallet/coverage.ts`, `web/src/tinywallet/export.ts`, `web/src/tinywallet/parsers/types.ts`, `web/src/tinywallet/parsers/csv.ts`, `web/src/tinywallet/parsers/publicBank.ts`, `web/src/tinywallet/parsers/pdf.ts`, `web/src/tinywallet/vault.ts`, `web/src/tinywallet/localVault.ts`, `web/src/tinywallet/sync.ts`, `web/src/pages/TinyWallet.tsx`, `web/src/pages/TinyWallet.css`, `web/src/components/WalletMark.tsx`, `web/tests/tinywallet.test.mjs`, `web/tests/tinywallet.e2e.mjs`, `supabase/migrations/202612220001_tinywallet_vault.sql`.
+- Modified: `web/package.json`, `web/package-lock.json`, `web/tsconfig.json`, `web/src/main.tsx`, `web/src/components/Layout.tsx`, `web/src/contexts/LanguageContext.tsx`, `web/src/pages/Home.tsx`, `web/src/pages/Products.tsx`. Removed: none. The user supplied the requirements in an attachment; the former untracked `TinyWallet.md` is no longer present in the workspace.
+
+## Database migrations
+
+- `202612220001_tinywallet_vault.sql` creates a separate encrypted vault table with owner-only RLS. Created locally; not applied or tested against a live database.
+- The local-mode work does not require an additional database migration.
+
+## Tests and build
+
+- `npm.cmd test`: 19 tests passed on Node 22.19.0.
+- Playwright/Edge synthetic test passed local vault creation, three accounts, CSV reimport and overlap review, local synthetic PDF text extraction, balance review, manual expense and transfer, planning, one-time bill and goal, IndexedDB ciphertext inspection, transaction editing, backup restore, privacy persistence, reload, lock, local deletion, mobile overflow and basic homepage/product routes. This is not complete responsive, security or regression coverage. Encrypted PDF password handling was subsequently tested with a synthetic password-protected PDF.
+- `npm.cmd run build`: passed after second-round changes; Vite reported a chunk exceeding 500 kB. The sandbox blocked esbuild's child process, so the successful build ran with escalated permissions.
+- These checks do not establish live authentication, database security, comprehensive responsive behavior, or all existing licensing/download flows; those remain untested.
+
+## Known issues and blockers
+
+- Real institution statement samples are not available; institution-specific support cannot be claimed.
+- The repository does not contain production Supabase credentials, a verified live schema, or two test accounts; remote isolation and integration cannot yet be verified.
+- The finance functions do not yet validate every domain invariant or implement all requested calculations; they must not be treated as a finished financial engine. CSV is connected to file selection, preview and persistence, but its coverage, reconciliation and occurrence workflows are incomplete. PDF text extraction and XLSX export are available; PDF statement parsing, XLSX import, OCR and verified institution-specific parsers are not implemented.
+- The application is incomplete and has not been verified for real financial data. Do not deploy or use it for real financial data yet. The vault has no key recovery or rotation flow. Malay falls back to English inside TinyWallet.
+- Vault security, recovery, concurrency, cross-device behaviour and RLS isolation have not been independently reviewed or tested against Supabase. A passphrase cannot be recovered by resetting the authentication password.
+- Outstanding work includes cloud merge and live isolation tests, complete coverage and reconciliation workflows, transfer and cash matching, additional review types, recurring bills and bill matching, conflict-aware import undo, XLSX, reports and a verified TNG parser. The local browser journey covers some IndexedDB behavior, but signed-in account switching and cloud migration remain untested. Many required test scenarios are still missing.
+
+## Continuation update ? 2026-12-24
+
+- Same-day balance updates now require confirmation that the new snapshot follows existing balances on that date. Snapshot sequence and identity are stored in the encrypted vault; an existing transaction's inclusion decision is tied to its specific snapshot. A later same-day snapshot returns that transaction to review. Legacy single-snapshot data remains supported.
+- Import replay now retains encrypted per-row decisions and only automatically excludes rows with surviving evidence. Coverage supports explicit partial-day information, and account history shows conservative balance differences. The Public Bank parser remains a draft pending real samples.
+- Added local XLSX report export using dynamically loaded `write-excel-file`; CSV and XLSX exports require confirmation because they are unencrypted. Local PDF text extraction supports encrypted synthetic PDFs; extracted content is not imported automatically. XLSX import, OCR and actual statement parsing remain pending.
+- Additional created files: `web/src/tinywallet/reconciliation.ts` and `web/src/tinywallet/replay.ts`. Additional modified files include the account history, transaction and review workspaces, finance/model modules, import and report workspaces, package files and both test files.
+- Verification: 19 Node tests pass; TypeScript passes; production build passes with Vite chunk-size warnings. The synthetic Edge regression passed, including same-day snapshot re-review and vault reload. Previous synthetic browser coverage included local vault, imports, PDF extraction, backup, privacy and mobile overflow. No production deployment or database migration was performed.
+- Remaining: complete statement parsers when samples are supplied; XLSX import and OCR; richer transfer, duplicate and bill review; recurring bills, income and flexible planning cycles; comprehensive reporting and categorisation; key recovery/rotation and cloud merge; production-like two-user auth, RLS and concurrency verification; broader responsive and existing-site regression checks. The application is incomplete and should not yet be used for real financial data.
+
+- Transaction history now offers account, type, date-range and text filters plus oldest/newest sorting. The synthetic Edge regression passed with these controls.
+
+- The dashboard now displays safe spending limit, protected savings, unpaid bills and recent persisted transactions. Transaction rows show manual/import provenance and privacy mode hides their categories. Production build and the synthetic Edge regression passed after these additions; Vite reported chunk-size warnings.

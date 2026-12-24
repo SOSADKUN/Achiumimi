@@ -1,0 +1,189 @@
+.tw-container{width:min(1160px,100%);min-width:0}
+.tw,.tw-auth{color:#29283c}
+.tw{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;width:100%;align-items:start;padding:0 0 32px}
+.tw-mode{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.tw-mode button,.tw-mode a{font:inherit;font-size:13px;border:1px solid #dedbe9;border-radius:10px;background:#fff;color:#29283c;padding:9px 16px;cursor:pointer}
+.tw-mode button[aria-pressed=true]{background:#eae7f5;font-weight:600}
+
+/* sidebar */
+.tw aside{display:flex;flex-direction:column;gap:6px;border-right:1px solid #e6e4ed;padding-right:16px}
+.tw aside .tw-mode{margin:4px 0}
+.tw aside .tw-mode>*{flex:1;text-align:center}
+.tw aside nav{display:flex;flex-direction:column;gap:2px;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid #e6e4ed}
+.tw aside nav button{text-align:left}
+.tw aside details{margin:0}
+.tw aside summary{border:1px solid #dedbe9;background:#fff;border-radius:10px;padding:10px 14px;font-weight:400}
+.tw h1,.tw-auth h1{font-size:25px;letter-spacing:-.04em;margin:0}
+.tw h2{font-size:23px;letter-spacing:-.03em;margin:0}
+.tw h3{font-size:16px;margin:22px 0 12px}
+.tw-content{min-width:0}
+.tw-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+
+/* buttons */
+.tw button,.tw-auth button{font:inherit;font-size:14px;color:inherit;border:1px solid #dedbe9;background:#fff;border-radius:10px;padding:10px 14px;cursor:pointer}
+.tw nav button{border-color:transparent;background:transparent}
+.tw nav button[aria-current=page]{background:#eae7f5;font-weight:700}
+.tw .tw-form button:not([type=button]),.tw button.tw-primary,.tw-auth form button{background:#2a273c;border-color:#2a273c;color:#fff;font-weight:700;font-size:16px;min-height:48px;padding:12px 28px;text-align:center}
+.tw button.tw-danger{color:#9d4455}
+.tw button:disabled,.tw-auth button:disabled{opacity:.55;cursor:not-allowed}
+.tw button:focus-visible,.tw summary:focus-visible,.tw input:focus-visible,.tw select:focus-visible,.tw-auth input:focus-visible{outline:2px solid #9991c0;outline-offset:2px}
+
+/* forms */
+.tw label,.tw-auth label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;min-width:0}
+.tw input,.tw select,.tw textarea,.tw-auth input{width:100%;min-width:0;border:1px solid #dedbe9;background:#fff;border-radius:10px;padding:11px;font:inherit;color:inherit}
+.tw input[type=checkbox],.tw-auth input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:#2a273c}
+.tw label.tw-check,.tw-auth label.tw-check{flex-direction:row;align-items:center;gap:10px}
+.tw-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+.tw .tw-content>.tw-form,.tw .tw-content details>.tw-form,.tw-card{background:#fff;border:1px solid #dedbe9;border-radius:16px;padding:22px}
+
+/* import page: one compact card */
+.tw-content>.tw-heading+p{margin:-8px 0 12px}
+.tw-import{display:flex;flex-direction:column;gap:18px;background:#fff;border:1px solid #dedbe9;border-radius:16px;padding:22px}
+.tw-import-main,.tw-stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+.tw .tw-import .tw-card{border:0;padding:0;border-radius:0}
+.tw-import .tw-card h3{display:none}
+.tw-import-main .tw-form{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tw-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;align-items:end}
+.tw-cols .tw-check{min-height:44px}
+.tw label.tw-drop{min-width:0}
+.tw .tw-drop input{padding:8px;border:2px dashed #aaa5cf;background:#f8f7fc}
+.tw-import-side{display:flex;flex-direction:column;gap:14px;border-top:1px solid #e6e4ed;padding-top:16px}
+.tw-import-side details{margin:0}
+.tw-import-side .tw-stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:end;margin-top:14px}
+.tw .tw-import-side>button{order:2;align-self:flex-end;min-width:240px}
+.tw-import-row{display:grid;grid-template-columns:1fr 2fr 1fr 1fr;gap:10px;border-bottom:1px solid #e6e4ed;padding:12px 0}
+.tw-savebar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:14px;background:#fff;border:1px solid #dedbe9;border-radius:14px;padding:12px;margin-top:14px}
+
+/* lists and text */
+.tw ul{list-style:none;padding:0;margin:0}
+.tw li{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:12px 0;border-bottom:1px solid #e6e4ed}
+.tw li span{flex:1;min-width:0;overflow-wrap:anywhere}
+.tw li strong{white-space:nowrap}
+.tw small{display:block;color:#6d6b80;font-size:12px;font-weight:400}
+.tw p,.tw-auth p{font-size:14px;letter-spacing:0;margin:14px 0;color:#6d6b80}
+.tw p.tw-error{color:#9d4455;margin:0}
+.tw details{margin:16px 0}
+.tw summary{cursor:pointer;font-size:14px;font-weight:600}
+.tw details form{margin-top:10px}
+.tw aside details form{display:grid;gap:10px}
+.tw-balance{background:#eae7f5;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.tw-balance strong{font-size:30px}
+.tw-bar{display:block;background:#f0eef7;border-radius:4px;height:6px;max-width:260px;margin-top:7px}
+.tw-bar i{display:block;height:100%;border-radius:4px;background:#aaa5cf}
+
+/* unlock screen */
+.tw-auth{width:100%;max-width:440px;margin:24px auto;background:#fff;border:1px solid #e6e4ed;border-radius:20px;padding:24px}
+.tw-auth form{display:grid;gap:14px;margin-top:20px}
+
+@media(max-width:700px){.tw{grid-template-columns:minmax(0,1fr)}.tw aside{border-right:0;padding-right:0}.tw aside nav{flex-direction:row;flex-wrap:wrap}}
+@media(max-width:650px){.tw-form,.tw-cols{grid-template-columns:minmax(0,1fr)}.tw-import-row{grid-template-columns:repeat(2,minmax(0,1fr))}.tw li{flex-wrap:wrap}.tw li span{flex-basis:100%}}
+
+/* password with eye button */
+.tw-pass{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.tw-pass>div{position:relative}
+.tw .tw-pass input,.tw-auth .tw-pass input{padding-right:46px}
+.tw .tw-pass button.tw-eye,.tw-auth .tw-pass button.tw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:flex;background:none;border:0;color:#6d6b80;min-height:0;padding:9px}
+.tw-auth .tw-mode button,.tw-auth .tw-mode a{font-size:13px}
+
+/* overview and report numbers as cards */
+.tw ul.tw-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:0 0 16px}
+.tw .tw-stats li{flex-direction:column;align-items:flex-start;gap:8px;background:#fff;border:1px solid #dedbe9;border-radius:14px;padding:16px;font-size:13px;color:#6d6b80}
+.tw .tw-stats li strong{font-size:22px;color:#29283c}
+.tw .tw-stats li:first-child{background:#2a273c;border-color:#2a273c;color:#d9d7e6}
+.tw .tw-stats li:first-child strong{color:#fff}
+.tw .tw-savebar{background:#faf9fd;border:0;padding:10px 0}
+
+/* menu always full width and left aligned, even if site styles center it */
+.tw aside nav{align-items:stretch}
+.tw aside nav button{width:100%;text-align:left}
+
+/* settings page */
+.tw-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.tw-settings h3{margin:0 0 16px}
+.tw .tw-settings input[type=file]{padding:8px}
+.tw .tw-settings p{margin:0}
+.tw .tw-settings p.tw-error{color:#9d4455}
+@media(max-width:850px){.tw-settings{grid-template-columns:minmax(0,1fr)}}
+
+/* settings cards: same height in each row, buttons lined up at the bottom */
+.tw .tw-settings{align-items:stretch}
+.tw .tw-settings>section{display:flex;flex-direction:column;margin:0;padding:22px}
+.tw .tw-settings form{flex:1;margin:0;padding:0}
+.tw .tw-settings .tw-stack{gap:14px}
+.tw .tw-settings>section>.tw-stack{flex:1;justify-content:flex-end;padding-top:16px}
+.tw .tw-settings form>button{margin-top:auto}
+.tw .tw-settings button{min-height:48px;margin-bottom:0}
+
+/* reports: even spacing, full-width cards */
+.tw .tw-content>.tw-form+ul.tw-stats{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:16px 0}
+.tw .tw-content>.tw-form+ul.tw-stats~button{min-width:160px;min-height:48px;margin-right:8px;text-align:center}
+
+/* transactions: add card on top, search card below */
+.tw .tw-content>.tw-card{margin:0}
+.tw .tw-content>.tw-card+.tw-card{margin-top:16px}
+.tw .tw-content>.tw-card>h3{margin:0 0 16px}
+.tw .tw-form.tw-three{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.tw .tw-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:10px}
+.tw .tw-actions button{min-width:200px;min-height:48px}
+.tw .tw-card>ul{margin-top:12px}
+.tw .tw-card>ul:empty{display:none}
+.tw .tw-card p.tw-empty{margin:16px 0 0;padding:24px;text-align:center;background:#faf9fd;border-radius:12px}
+@media(max-width:900px){.tw .tw-form.tw-three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.tw .tw-form.tw-three{grid-template-columns:minmax(0,1fr)}}
+/* Overview only */
+.tw-overview{display:grid;gap:22px;min-width:0}
+.tw-overview .tw-ov-hero{background:#29263c;color:#fff;border-radius:20px;padding:26px 30px;display:grid;gap:12px}
+.tw-ov-hero>span,.tw-ov-hero .tw-ov-metric span{color:#d4cfe3;font-size:13px}
+.tw-ov-total{font-size:clamp(30px,4vw,42px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw-ov-hero-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;border-top:1px solid #514b64;padding-top:16px;margin-top:4px}
+.tw-ov-metric{display:grid;gap:8px;min-width:0}.tw-ov-metric span{font-size:13px;color:#6d6b80}.tw-ov-metric strong{font-size:clamp(18px,2.3vw,25px);letter-spacing:-.025em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw-ov-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.tw .tw-ov-heading h3{margin:0;font-size:16px}
+.tw-ov-accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+.tw-ov-account,.tw-ov-panel{background:#fff;border:1px solid #dedbe9;border-radius:16px;padding:20px;min-width:0}
+.tw-ov-account{display:grid;gap:12px}.tw-ov-account-head{display:flex;align-items:center;gap:12px;min-width:0}.tw-ov-account-head>div{min-width:0;overflow-wrap:anywhere}.tw-ov-account-head b{font-size:14px}.tw-ov-account>strong{font-size:25px;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tw-ov-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:#eeebf7;color:#62558c}.tw-ov-icon-bank{background:#f8e9eb;color:#a34d60}.tw-ov-icon-wallet{background:#e7efff;color:#4268ad}
+.tw-ov-track{height:4px;background:#f0edf5;border-radius:10px;overflow:hidden}.tw-ov-track i{display:block;height:100%;background:#9d92c5;border-radius:10px}
+.tw-ov-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tw-ov-line{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #eeecf3;padding-top:12px;margin-top:12px;font-size:13px}.tw-ov-line span{color:#6d6b80}.tw-ov-income strong{color:#32765e}.tw-ov-expense strong{color:#a64e60}.tw .tw-overview .tw-ov-note{font-size:12px;margin:0}
+@media(max-width:480px){.tw-overview .tw-ov-hero{padding:20px}.tw-ov-account,.tw-ov-panel{padding:16px}.tw-ov-pair,.tw-ov-hero-grid{gap:10px}}
+/* Bento overview: bounded account list, full-width detail sections */
+.tw-overview{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:stretch}
+.tw-overview>*{grid-column:1/-1;min-width:0}
+.tw-overview>.tw-ov-hero,.tw-overview>.tw-ov-spending{grid-column:1}
+.tw-overview>.tw-ov-account-panel,.tw-overview>.tw-ov-month{grid-column:2}
+.tw-overview .tw-ov-hero{align-content:center;min-height:250px;padding:24px;gap:16px}
+.tw-ov-account-panel,.tw-ov-spending,.tw-ov-month{background:#fff;border:1px solid #dedbe9;border-radius:20px;padding:20px;display:flex;flex-direction:column;min-width:0}
+.tw-ov-accounts{display:flex;flex-direction:column;gap:0;max-height:224px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.tw-ov-account{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border:0;border-radius:0;min-height:56px;box-sizing:border-box;flex:none}
+.tw-ov-account+.tw-ov-account{border-top:1px solid #eeecf3}
+.tw-ov-account-head{gap:9px;flex:1;min-width:0}.tw-ov-account-head>div{overflow:hidden}.tw-ov-account-head b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tw-ov-account-head small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw-ov-account>strong{font-size:clamp(15px,1.4vw,21px);text-align:right;max-width:55%}.tw-ov-icon{width:34px;height:34px;border-radius:10px}.tw-ov-icon-cash{background:#e8f3ed;color:#43866b}.tw-ov-scroll-hint{margin-top:8px}
+.tw-ov-spending>.tw-ov-panel,.tw-ov-month .tw-ov-panel{padding:0;border:0;border-radius:0}.tw-ov-month .tw-ov-activity{grid-template-columns:1fr;gap:14px}.tw-ov-month .tw-ov-metric{gap:4px}.tw-ov-spending>.tw-ov-panel{flex:1;display:flex;flex-direction:column;justify-content:space-between}.tw-ov-month .tw-ov-expense{border-top:1px solid #eeecf3;padding-top:12px}
+@media(max-width:950px){.tw-overview{grid-template-columns:minmax(0,1fr)}.tw-overview>.tw-ov-hero,.tw-overview>.tw-ov-account-panel,.tw-overview>.tw-ov-spending,.tw-overview>.tw-ov-month{grid-column:1}.tw-overview .tw-ov-hero{min-height:0}.tw-ov-month .tw-ov-activity{grid-template-columns:repeat(2,minmax(0,1fr))}.tw-ov-month .tw-ov-expense{border:0;padding-top:0}}
+
+/* Account management: history expands below its own account */
+.tw .tw-account-list>.tw-account-item{display:block;padding:16px 0}
+.tw .tw-account-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tw .tw-account-main>span{flex:1;min-width:130px}
+.tw .tw-account-history{width:100%;margin-top:10px}
+.tw .tw-account-history>details{margin:0}
+.tw .tw-account-history>details[open]{background:#fff;border:1px solid #dedbe9;border-radius:12px;padding:14px}
+.tw .tw-account-history li{padding:10px 0}
+@media(max-width:650px){.tw .tw-account-main>span{flex-basis:100%}}
+
+/* Shared button system: scoped to TinyWallet */
+.tw button,.tw-auth button,.tw .tw-mode a,.tw-auth .tw-mode a{box-sizing:border-box;min-height:40px;border-radius:10px;padding:9px 16px;font-size:13px;font-weight:600;line-height:1.4;transition:background-color .15s,border-color .15s,box-shadow .15s;}
+.tw button:not(:disabled):hover,.tw-auth button:not(:disabled):hover{background:#f3f1f8;border-color:#c8c2da}
+.tw .tw-form button:not([type=button]),.tw button.tw-primary,.tw-auth form button:not(.tw-eye){font-size:14px;min-height:44px;padding:10px 18px}
+.tw .tw-form button:not([type=button]):not(:disabled):hover,.tw button.tw-primary:not(:disabled):hover,.tw-auth form button:not(.tw-eye):not(:disabled):hover{background:#403951;border-color:#403951}
+.tw nav button{border-color:transparent;font-weight:500}.tw nav button[aria-current=page]{font-weight:700}
+.tw .tw-mode button,.tw-auth .tw-mode button{min-height:40px}
+.tw button.tw-danger{color:#a04455;border-color:#ecd4da;background:#fff}
+.tw button.tw-danger:not(:disabled):hover{background:#fbecf0;border-color:#d9a6b2}
+.tw .tw-pass button.tw-eye,.tw-auth .tw-pass button.tw-eye{min-height:0;padding:9px;border:0;background:none}
+.tw .tw-account-main button{min-height:40px;padding:9px 14px}
+.tw .tw-actions button,.tw .tw-settings button,.tw .tw-import-side>button{min-height:44px}
+.tw .tw-confirm-dialog{width:min(420px,calc(100% - 32px));box-sizing:border-box;border:1px solid #dedbe9;border-radius:20px;padding:24px;color:#29283c;background:#fff;box-shadow:0 20px 70px #29263c30}
+.tw .tw-confirm-dialog::backdrop{background:#29263c66;backdrop-filter:blur(3px)}
+.tw .tw-confirm-dialog h3{font-size:19px;margin:0 0 16px}.tw .tw-confirm-dialog p{line-height:1.6;margin:12px 0 22px}.tw-dialog-actions{display:flex;justify-content:flex-end;gap:10px}.tw .tw-dialog-actions button{min-height:44px}
+.tw button.tw-danger-solid{background:#a04455;border-color:#a04455;color:#fff}.tw button.tw-danger-solid:not(:disabled):hover{background:#843646;border-color:#843646;color:#fff}
+@media(prefers-reduced-motion:reduce){.tw button,.tw-auth button{transition:none}}
