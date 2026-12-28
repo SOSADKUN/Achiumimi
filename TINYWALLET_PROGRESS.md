@@ -87,3 +87,33 @@ Updated: 2026-12-24
 - Transaction history now offers account, type, date-range and text filters plus oldest/newest sorting. The synthetic Edge regression passed with these controls.
 
 - The dashboard now displays safe spending limit, protected savings, unpaid bills and recent persisted transactions. Transaction rows show manual/import provenance and privacy mode hides their categories. Production build and the synthetic Edge regression passed after these additions; Vite reported chunk-size warnings.
+
+## Enhancement work in progress ? 2026-12-28
+
+- Added an encrypted, resumable setup draft for newly created vaults; legacy vaults without setup data remain on their existing path. Account definitions allow an explicit supported statement provider or manual setup. Setup balance snapshots use Malaysia local date and time. Reset Records now preserves budgets, bills and goals and begins balance reconfirmation.
+- The Accounts view now uses the same calculated balance as the dashboard. These changes are under active development and are not yet fully verified. Same-day PDF rows without reliable time still require explicit confirmation; do not guess their relationship.
+- New file: `web/src/tinywallet/SetupWizard.tsx`. Modified so far: `web/src/tinywallet/model.ts`, `web/src/tinywallet/ImportWorkspace.tsx`, `web/src/pages/TinyWallet.tsx`. Existing uncommitted import/parser changes were preserved. No deployment, database change, data reset or commit was performed.
+- Initial check: 19 pre-existing unit tests pass; full enhancement regression, build and browser verification remain pending.
+
+### Enhancement continuation
+
+- Setup steps and account drafts are encrypted with the vault and survive reload; existing vaults without setup data remain compatible. Supported statements require current-month coverage to reach today. Unsupported accounts use manual setup. Balance effective times are Malaysia-local, and same-day statement entries are automatically treated as included only when trusted statement generation precedes the snapshot; otherwise users explicitly confirm or review.
+- Import preview now reports balance effects and ambiguity; edited rows return to duplicate review. Skipping a non-duplicate downgrades coverage to unknown. History stores file name, duplicate count and known balance effect. Automatic linking avoids Public Bank DuitNow QR expenses. Undo can restore an unchanged automatically linked counterpart and refuses changed records.
+- New files: `web/src/tinywallet/importUndo.ts`, `web/tests/tinywallet.setup.e2e.mjs`, `web/tests/tinywallet.pdf.e2e.mjs`. Additional modified files: `finance.ts`, `incremental.ts`, `transferLinks.ts`, `QuickBalances.tsx`, `TransactionWorkspace.tsx`, `tests/tinywallet.test.mjs`. No new database migration.
+- Tests: 26 Node tests passed; TypeScript and build passed with Vite chunk-size warnings. Synthetic Edge setup/reset and Public Bank PDF initial/reimport journeys passed. TNG has synthetic parser-cell coverage, not an end-to-end real-statement test; current statement formats still need validation against representative user-provided samples. Same-day PDF rows without trustworthy timing remain review items. Broader cloud/RLS, migration, responsive and complete regression verification remain pending.
+
+- Final checks for this continuation: `npm.cmd test` passed 26 tests; `npm.cmd run build` passed (Vite reported large chunks); isolated Edge tests passed setup resumption, reset, budget preservation, zero balances, synthetic Public Bank PDF import/reimport, desktop/mobile overflow checks and Products/TinyMate smoke checks. TNG running-balance parser was checked with synthetic cells; an encrypted TNG statement has not been tested end-to-end in this continuation.
+- Remaining limitations: same-day PDFs without reliable event time or independently sufficient evidence require confirmation/review; setup accepts today's partial statement coverage only up to its generation cutoff. The older CSV-oriented browser test no longer matches the PDF-only UI. Full real-statement coverage, cloud synchronization and RLS still require separate verification. No production deployment or migration was performed.
+
+### Transfer correction
+
+- Verified that signed transaction amounts affect only their own account independently of income/expense/transfer classification; linking changes classification and IDs only and creates no additional legs. Added tests for staged RM200 Bank-to-TNG imports, transfer-excluded analytics, snapshot boundaries, and the RM82.16 plus two distinct RM50 transfers.
+- Automatic matching now pairs equal-count repeated occurrences between exactly two accounts when both sides are already classified as own transfers. Unbalanced counts, multiple possible accounts, QR payments and unrelated descriptions are not automatically paired. Distinct references and duplicate matching are preserved.
+- `npm.cmd test`: 29 passed. `npm.cmd run build` passed, with existing Vite chunk-size warnings. Existing vault data was not reset.
+
+### Remembered identities and transfer reconciliation ? in progress
+
+- Added optional encrypted own-account identities, exact normalized matching, and source type/counterparty metadata on newly imported transactions. Identity choices made during import are saved with the vault; account identifiers are only used when provided as identity metadata, never inferred from per-transaction references.
+- Added manual classification and unlink protections, identity-aware occurrence matching and an explicit reconcile action for existing records. These changes are under verification; legacy records without source metadata cannot be safely inferred automatically. No wallet data was reset.
+
+- Identity and transfer work verification: 34 Node tests passed and production build passed with the existing Vite chunk-size warnings. Isolated Edge tests passed encrypted identity persistence and removal, synthetic password-protected TNG reload matching, manual classification/unlink protection, unchanged displayed balance, Public Bank import, and setup regression. Source metadata was added for future imports; older records without it may require manual classification before safe reconciliation. Optional account identifiers are matched only when source data supplies them; current PDF parsers do not extract reliable account identifiers. Cloud/RLS was not live-tested. No data reset, deployment, migration, commit or push.

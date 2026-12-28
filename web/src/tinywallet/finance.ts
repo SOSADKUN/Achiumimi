@@ -39,6 +39,13 @@ export function balanceAtSnapshot(snapshot: Snapshot, transactions: Transaction[
   return { balance, ambiguous };
 }
 
+/** A statement generated before the snapshot cannot contain a later posted transaction. */
+export function statementPrecedesSnapshot(snapshot:Snapshot, generatedAt:string):boolean {
+  if(!snapshot.time||!/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(generatedAt)||!/^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(snapshot.time))return false;
+  const cutoff=generatedAt.length===16?`${generatedAt}:59`:generatedAt;
+  return cutoff<`${snapshot.date}T${snapshot.time}`;
+}
+
 export function latestSnapshot(snapshots: Snapshot[]): Snapshot | null {
   if (!snapshots.length) return null;
   const sorted = [...snapshots].sort((a, b) => b.date.localeCompare(a.date));

@@ -1,4 +1,4 @@
-export type Coverage = {accountId:string; start:string; end:string; completeness:'complete'|'partial'|'unknown'; batchId:string; completeBeforeEnd?:boolean};
+export type Coverage = {accountId:string; start:string; end:string; completeness:'complete'|'partial'|'unknown'; batchId:string; completeBeforeEnd?:boolean; generatedAt?:string; cutoff?:string};
 
 function calendarDate(date:string):number {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Invalid date');
