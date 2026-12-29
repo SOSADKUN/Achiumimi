@@ -1,4 +1,4 @@
-import mascot from './assets/Idle.webp';
+import mascot from './assets/TinyMate.webp';
 const configuredUrl = (import.meta.env.VITE_TINYMATE_DOWNLOAD_URL || '').trim();
 function installerUrl(value: string): string {
   try {

@@ -117,3 +117,9 @@ Updated: 2026-12-24
 - Added manual classification and unlink protections, identity-aware occurrence matching and an explicit reconcile action for existing records. These changes are under verification; legacy records without source metadata cannot be safely inferred automatically. No wallet data was reset.
 
 - Identity and transfer work verification: 34 Node tests passed and production build passed with the existing Vite chunk-size warnings. Isolated Edge tests passed encrypted identity persistence and removal, synthetic password-protected TNG reload matching, manual classification/unlink protection, unchanged displayed balance, Public Bank import, and setup regression. Source metadata was added for future imports; older records without it may require manual classification before safe reconciliation. Optional account identifiers are matched only when source data supplies them; current PDF parsers do not extract reliable account identifiers. Cloud/RLS was not live-tested. No data reset, deployment, migration, commit or push.
+
+### Product images and wording
+
+- Updated Home and Products to use the supplied TinyWallet.png, added the wallet image beside the vault and sidebar titles, and changed the English and Chinese product wording to match the reference. The existing TinyMate product import points to the renamed TinyMate.webp.
+- Updated the automatic transfer test fixture to include matching counterparty evidence. `npm.cmd test`: 34 passed. Production build passed with existing chunk-size warnings.
+- The standalone identity browser script did not complete: it expects the old setup button label “Save balances”, while the current setup uses “Continue”. The browser flow needs updating before it can verify the latest setup. No wallet data was reset or deployed.

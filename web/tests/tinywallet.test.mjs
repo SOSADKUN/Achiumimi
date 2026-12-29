@@ -197,7 +197,7 @@ test('synthetic TNG PDF cells check the running balance',()=>{
  const parsed=parseTngPages(pages);assert.deepEqual(parsed.records.map(x=>x.amount),[-500,1000]);assert.equal(parsed.opening,10000);assert.equal(parsed.closing,10500);assert.equal(tngPassword('+60 12-3456789'),'123456789');
 });
 test('automatic transfer linking preserves amounts and excludes QR payments',()=>{
- const bank={id:'bank',accountId:'bank',date:'2026-12-26',amount:-10000,type:'transfer',description:'DUITNOW DR NO: 123',category:'',source:'import',sourceType:'bankdirect'};
+ const bank={id:'bank',accountId:'bank',date:'2026-12-26',amount:-10000,type:'transfer',description:'DUITNOW DR NO: 123',category:'',source:'import',sourceType:'bankdirect',counterparty:'SYNTHETIC OWN PERSON'};
  const wallet={...bank,id:'wallet',accountId:'wallet',amount:10000,description:'Reload',type:'income',sourceType:'reload'};
  const linked=autoLink([bank,wallet],new Set(['wallet']),()=> 'pair');assert.ok(linked.every(x=>x.transferId==='pair'&&x.type==='transfer'));assert.deepEqual(reportTotals(linked,'2026-12-01','2026-12-31'),{income:0,expenses:0});
  const qr={...bank,description:'DUITNOW QR DR NO: 123',type:'expense'};

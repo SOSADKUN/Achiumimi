@@ -9,8 +9,8 @@
   background:
     radial-gradient(ellipse 85% 19% at 12% 26%, #d9d2ed66 0%, #d9d2ed00 100%),
     radial-gradient(ellipse 75% 22% at 86% 42%, #e1def56b 0%, #e1def500 100%),
-    radial-gradient(ellipse 85% 18% at 28% 76%, #dbe7d96b 0%, #dbe7d900 100%),
-    linear-gradient(180deg, #f7f6fb 0%, #f2eff9 14%, #ece7f5 32%, #efebf6 46%, #edf0ed 64%, #e9f0e8 79%, #f2f4ef 91%, #f7f6fb 100%);
+    radial-gradient(ellipse 85% 18% at 28% 76%, #dedcf56b 0%, #dedcf500 100%),
+    linear-gradient(180deg, #f7f6fb 0%, #f2eff9 14%, #ece7f5 32%, #efebf6 46%, #f0eef9 64%, #eae9f8 79%, #f3f2fa 91%, #f7f6fb 100%);
 }
 .intro-scene, .story-scene { --p: 0; position: relative; }
 .intro-scene { height: 140svh; }
@@ -35,13 +35,14 @@
 .tiny-art { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; }
 .tiny-art img { position: relative; width: 88%; height: auto; z-index: 2; transform: translate3d(0, calc((.5 - var(--p)) * -100px - 35px), 0) rotate(calc((var(--p) - .5) * 7deg)); will-change: transform; }
 .tiny-shadow { position: absolute; width: 52%; height: 10%; bottom: 10%; border-radius: 50%; background: radial-gradient(ellipse, #92859d30, transparent 70%); transform: scaleX(calc(1.1 - var(--p) * .25)); }
-.serv-scene .story-sticky { grid-template-columns: 1.15fr 1fr; color: #2b493b; }
+.serv-scene .story-sticky { grid-template-columns: 1.15fr 1fr; color: #302e42; }
 .serv-scene .story-copy { justify-self: end; }
 .serv-scene .story-copy h2 { font-size: clamp(50px, 6vw, 86px); letter-spacing: -.055em; }
-.serv-scene .story-copy h2 span { color: #94ae9c; }
-.serv-scene .story-copy p { color: #6f7e71; }
-.serv-scene .text-link { color: #365445; }
+.serv-scene .story-copy h2 span { color: #aaa2c4; }
+.serv-scene .story-copy p { color: #777184; }
+.serv-scene .text-link { color: #4b455d; }
 .serv-art { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; transform: translate3d(0, calc((.5 - var(--p)) * 75px), 0); will-change: transform; }
+.serv-art img { width: 85%; max-width: 540px; height: auto; object-fit: contain; }
 .serv-sheet { position: absolute; width: 70%; aspect-ratio: .83; border-radius: 3px; }
 .serv-sheet-back { background: #d2dfd2; border: 1px solid #c7d7ca; transform: rotate(calc(-8deg - var(--p) * 4deg)) translate(-8%, -2%); }
 .serv-sheet-front { overflow: hidden; background: #fafbf8; border: 1px solid #e1e8dc; box-shadow: 0 28px 55px -26px #344d3c46; transform: rotate(calc(6deg - var(--p) * 6deg)); }

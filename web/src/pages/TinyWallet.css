@@ -14,6 +14,8 @@
 .tw aside details{margin:0}
 .tw aside summary{border:1px solid #dedbe9;background:#fff;border-radius:10px;padding:10px 14px;font-weight:400}
 .tw h1,.tw-auth h1{font-size:25px;letter-spacing:-.04em;margin:0}
+.tw-brand{display:flex;align-items:center;gap:8px}
+.tw-brand img{width:32px;height:32px;object-fit:contain}
 .tw h2{font-size:23px;letter-spacing:-.03em;margin:0}
 .tw h3{font-size:16px;margin:22px 0 12px}
 .tw-content{min-width:0}

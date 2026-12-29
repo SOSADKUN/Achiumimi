@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom';
 import { products } from '../products';
 import { useLanguage } from '../contexts/LanguageContext';
-import WalletMark from '../components/WalletMark';
+import walletImage from '../assets/TinyWallet.png';
 import logo from '../assets/AchiumimiLogo.png';
 import './BrandHome.css';
 
@@ -95,7 +95,7 @@ export default function Home() {
       </section>
       <section className="story-scene serv-scene" data-scene aria-labelledby="wallet-title">
         <div className="story-sticky">
-          <div className="serv-art" aria-hidden="true"><WalletMark /></div>
+          <div className="serv-art" aria-hidden="true"><img src={walletImage} alt="" /></div>
           <div className="story-copy">
             <h2 id="wallet-title">TinyWallet<span>.</span></h2>
             <p>{t('walletText')}</p>
