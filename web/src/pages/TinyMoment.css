@@ -38,3 +38,38 @@ main:has(>.moment-app){display:block;padding:0;background:none}main:has(>.moment
 @media(prefers-reduced-motion:reduce){.newyear-current,.newyear-final,.newyear-changing,.newyear-greeting{animation:none!important}.newyear-changing{transform:translateY(-50%)}.newyear-greeting{opacity:1}}
 .moment-app:fullscreen .moment-toolbar,.moment-app:fullscreen .moment-controls,.moment-app:fullscreen .moment-label,.moment-app:fullscreen .moment-unit>span,.moment-app:fullscreen .moment-mode-note:not(.moment-date),.moment-app:fullscreen .moment-theme-panel,.moment-app:fullscreen .moment-gallery,.moment-app:fullscreen .moment-preview-bar{display:none}
 .moment-app:fullscreen.cursor-hidden,.moment-app:fullscreen.cursor-hidden *{cursor:none!important}
+.year-fireworks{width:100%;height:100%;z-index:0}
+.moment-modes button{white-space:nowrap}
+.moment-modes button:last-child{font-variant-numeric:tabular-nums;letter-spacing:.015em}
+.year-actions{max-width:100%;min-height:42px}
+.year-actions select,.year-actions label,.year-actions input[type=datetime-local]{
+ background:var(--surface);color:var(--ink);font:inherit;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
+ height:42px;padding:0 12px;max-width:100%
+}
+.year-actions select{cursor:pointer}
+.year-actions label{gap:6px}
+.year-actions input[type=number]{font-weight:600;color:var(--ink);background:transparent;text-align:center;padding:4px 0;width:70px;font-variant-numeric:tabular-nums}
+.year-actions .year-primary{background:var(--ink);color:#fff;padding:0 24px;height:42px;font-weight:600}
+:is(.theme-midnight,.theme-champagne) .year-actions{color-scheme:dark}
+:is(.theme-midnight,.theme-champagne) .year-primary{color:#10172c}
+.year-actions p{width:100%;text-align:center}
+.year-caption{font-weight:500;line-height:1.1;letter-spacing:.18em;padding-left:.18em;font-size:clamp(22px,4vmin,52px);opacity:.76;margin-bottom:2vh}
+.custom-year .newyear-final{font-size:min(41svh,calc(132vw / var(--digits)),420px);line-height:1;font-variant-numeric:tabular-nums;animation-duration:.36s}
+.custom-year .newyear-roll,.custom-year .newyear-current{font-size:min(32svh,30vw,340px)}
+.custom-year .moment-body{padding-block:2vh;min-height:0}
+.custom-year:not(:fullscreen) .moment-label{display:none}
+.custom-year:fullscreen .newyear-final{font-size:min(55svh,calc(136vw / var(--digits)))}
+.custom-year:fullscreen .newyear-roll,.custom-year:fullscreen .newyear-current{font-size:min(50svh,32vw)}
+@media(max-width:520px){
+ .moment-controls{padding-inline:10px}
+ .moment-modes button{padding:10px clamp(6px,2.1vw,12px);font-size:clamp(11px,3.2vw,13px)}
+ .year-actions{gap:8px}
+ .year-actions input[type=number]{width:60px;font-size:16px}
+ .year-actions select,.year-actions label{padding-inline:8px}
+}
+@media(max-height:580px) and (orientation:landscape){
+ .custom-year .moment-toolbar{padding-block:6px}
+ .custom-year .moment-controls{padding-bottom:8px;gap:6px}
+ .custom-year:not(:fullscreen) :is(.newyear-current,.newyear-roll,.newyear-final){font-size:23svh}
+ .custom-year :is(.newyear-greeting,.newyear-remaining){margin-top:8px}
+}
