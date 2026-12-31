@@ -1,0 +1,42 @@
+.moment-app.theme-champagne{--ink:#fff6e7;--muted:#dcc8b8;--surface:#182033d9;color:var(--ink);background:#050b19 url('./midnight-champagne.webp') center center/cover no-repeat}
+.theme-champagne .moment-body{z-index:1}.theme-champagne .moment-label{font-weight:500;color:#ebdbc9}.theme-champagne .moment-label span{color:#cbb093}
+.theme-champagne .moment-modes button[aria-pressed=true]{color:#151a2b}
+.theme-champagne .moment-number,.theme-champagne .moment-message,.theme-champagne .newyear-current,.theme-champagne .newyear-roll,.theme-champagne .newyear-final{font-family:'Bodoni MT',Didot,'Times New Roman',serif;font-weight:400;letter-spacing:-.055em;color:#fff5e6;font-variant-numeric:lining-nums tabular-nums}
+.theme-champagne .newyear-countdown,.theme-champagne .newyear-finished{width:100%;text-align:center}
+.theme-champagne .newyear-current,.theme-champagne .newyear-roll{font-size:clamp(115px,25vw,410px);line-height:.93;animation:none}
+.theme-champagne .newyear-roll{line-height:1.05}.theme-champagne .newyear-final{font-size:clamp(160px,30vw,450px);line-height:.9;text-shadow:none}
+.champagne-kicker{font-family:'Times New Roman',serif;font-size:clamp(12px,1.55vw,23px);font-weight:400;letter-spacing:.55em;color:#f4e5d5;margin:0 0 clamp(20px,4vh,45px);padding-left:.55em}
+.champagne-date{font-size:clamp(11px,1.2vw,18px);font-weight:500;letter-spacing:.38em;color:#f3e2d0;margin:clamp(14px,2vh,22px) 0 0;padding-left:.38em}
+.theme-champagne .newyear-remaining{margin-top:clamp(20px,4vh,42px);gap:clamp(18px,3.5vw,55px)}.theme-champagne .newyear-remaining strong{font-family:'Times New Roman',serif;font-size:clamp(20px,2.1vw,31px);font-weight:400;color:#f6e9db}.theme-champagne .newyear-remaining span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#cfb9a8}
+.theme-champagne .newyear-greeting{font-family:'Times New Roman',serif;font-size:clamp(20px,2.5vw,36px);font-weight:400;letter-spacing:.12em;color:#f8eadd;margin-top:clamp(18px,3vh,32px)}
+.theme-champagne .newyear-changing{animation:champagne-roll 2.8s cubic-bezier(.7,0,.18,1) .3s both;will-change:transform,filter,opacity}
+@keyframes champagne-roll{0%,12%{transform:translateY(0);filter:blur(0);opacity:1}48%{filter:blur(2px);opacity:.82}100%{transform:translateY(-50%);filter:blur(0);opacity:1}}
+.champagne-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;color:#f8dbc0}
+.champagne-starlight{position:absolute;inset:0 0 20%;opacity:.35;background-image:radial-gradient(1px 1px at 13% 23%,#ffead1,transparent),radial-gradient(1px 1px at 75% 16%,#ffead1,transparent),radial-gradient(1px 1px at 48% 31%,#ffead1,transparent);background-size:330px 220px;animation:champagne-twinkle 7s ease-in-out infinite alternate}
+.champagne-ocean-shimmer{position:absolute;bottom:0;left:25%;width:50%;height:18%;background:radial-gradient(ellipse at 50% 0%,#f9d8a328,transparent 60%);opacity:.5;animation:champagne-shimmer 5s ease-in-out infinite alternate}
+.champagne-firework{position:absolute;width:min(25vw,320px);height:auto;opacity:.16;filter:drop-shadow(0 0 4px #ffdab977);animation:champagne-firework 8s ease-in-out infinite alternate}.champagne-firework-left{left:0;bottom:15%}.champagne-firework-right{right:0;top:0;animation-delay:-3s}.is-celebrating .champagne-firework{opacity:.55;animation-duration:2.8s}
+@keyframes champagne-twinkle{to{opacity:.1}}@keyframes champagne-shimmer{to{opacity:.9;transform:scaleX(1.12)}}@keyframes champagne-firework{0%{opacity:.08}50%{opacity:.5}100%{opacity:.15}}
+.gallery-card .theme-champagne.gallery-sample{aspect-ratio:16/9;gap:0}.champagne-gallery-title{font:400 clamp(7px,.9vw,11px) 'Times New Roman',serif;letter-spacing:.3em;padding-left:.3em;color:#f5e9dc;z-index:1}.champagne-gallery-year{font:400 clamp(44px,6vw,90px)/1 'Bodoni MT',Didot,'Times New Roman',serif;letter-spacing:-.05em;color:#fff5e6;z-index:1}.champagne-gallery-date{font-size:8px;letter-spacing:.22em;color:#f4e5d5;z-index:1;margin-top:8px}
+.champagne-gallery-time{font:400 11px 'Times New Roman',serif;color:#f4e5d5;z-index:1;margin-top:9px;font-variant-numeric:tabular-nums}.champagne-gallery-time span{font:500 7px Inter,'Segoe UI',sans-serif}
+@media(max-width:600px){.theme-champagne .newyear-current,.theme-champagne .newyear-roll{font-size:clamp(90px,26vw,160px)}.champagne-kicker{letter-spacing:.36em;padding-left:.36em}.champagne-date{letter-spacing:.2em;padding-left:.2em}.champagne-firework{width:42vw}.theme-champagne .newyear-remaining{gap:18px}.theme-champagne .newyear-remaining strong{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.champagne-atmosphere *{animation:none!important}.champagne-starlight{opacity:.25}.champagne-firework{opacity:.25}.theme-champagne .newyear-changing{animation:none!important;transform:translateY(-50%);filter:none}}
+
+/* Calendar presentation; the clock and date share a local-midnight timeline. */
+.theme-champagne .moment-label{display:none}
+.champagne-calendar{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;text-align:center;color:#fff5e6}
+.calendar-year{display:flex;justify-content:center;font:400 clamp(112px,24vw,390px)/1 'Bodoni MT',Didot,'Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.045em;white-space:nowrap}
+.calendar-roll{display:inline-flex;flex-direction:column;overflow:hidden;height:1em;line-height:1;vertical-align:top}
+.calendar-roll>span:not(.calendar-roll-stack){height:1em;line-height:1}
+.calendar-year .calendar-roll{width:.56em;align-items:center}
+.calendar-roll-stack{display:flex;flex-direction:column;align-items:center;animation:calendar-roll 2.8s cubic-bezier(.65,0,.2,1) both;will-change:transform,filter}
+.calendar-roll-stack>span{display:block;flex:none;height:1em;line-height:1}
+@keyframes calendar-roll{0%,8%{transform:translateY(0);filter:blur(0)}45%{filter:blur(1px)}100%{transform:translateY(-50%);filter:blur(0)}}
+.calendar-date{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,24px);margin-top:clamp(16px,2vh,25px);font:400 clamp(21px,2.9vw,43px)/1.15 'Times New Roman',serif;letter-spacing:.22em;color:#f4e3d0;white-space:nowrap}
+.calendar-day{display:inline-flex;font-variant-numeric:tabular-nums}.calendar-day .calendar-roll{width:.63em;align-items:center}.calendar-part-month{padding-right:.22em}
+.calendar-time{display:flex;align-items:baseline;justify-content:center;gap:.3em;margin-top:clamp(22px,3vh,34px);font:400 clamp(24px,3.2vw,47px)/1 'Times New Roman',serif;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#f9e9d8;white-space:nowrap}.calendar-meridiem{font-family:Inter,'Segoe UI',sans-serif;font-size:.47em;font-weight:500;letter-spacing:.12em}
+.calendar-countdown{margin-top:18px;color:#d5bdab;font:400 clamp(12px,1vw,15px)/1 'Times New Roman',serif;letter-spacing:.18em;font-variant-numeric:tabular-nums}
+.champagne-dev-controls select,.moment-preview-bar select{max-width:190px;padding:8px;border:0;border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:12px}.moment-preview-bar{flex-wrap:wrap}
+.champagne-firework{animation:none;opacity:.08;transition:opacity 2s ease}.is-celebrating .champagne-firework{opacity:calc(.08 + .47 * var(--celebration-strength));animation:calendar-firework 3s ease-in-out infinite alternate}.is-anticipating .champagne-starlight{opacity:.5}.is-intense .champagne-ocean-shimmer{opacity:.9}.champagne-starlight,.champagne-ocean-shimmer{transition:opacity 2s ease}
+@keyframes calendar-firework{from{transform:scale(.99)}to{transform:scale(1.025)}}
+@media(max-width:600px){.calendar-year{font-size:clamp(92px,25vw,150px)}.calendar-date{font-size:clamp(18px,5vw,26px);letter-spacing:.14em;gap:10px}.calendar-time{font-size:clamp(23px,6.5vw,34px)}.moment-preview-bar select{max-width:150px}}
+@media(prefers-reduced-motion:reduce){.calendar-roll-stack{animation:none!important;transform:translateY(-50%);filter:none}.champagne-firework,.champagne-starlight,.champagne-ocean-shimmer{transition:none!important}}

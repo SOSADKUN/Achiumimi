@@ -1,0 +1,10 @@
+﻿/* Keep the game shell, seat grid and interstitials together across lazy navigation and HMR. */
+@import '@fontsource/kalam/latin-700.css';
+@import '@fontsource/barlow-condensed/latin-900-italic.css';
+@import './ClapClash.css';
+@import './PartyBase.css';
+@import './PartyArt.css';
+@import './Arcade.css';
+@import './Rush.css';
+@import './StageScreens.css';
+@import './Poster.css';
